@@ -1,0 +1,13 @@
+# Godot editor and imported asset cache
+.godot/
+*.translation
+export_credentials.cfg
+
+# Local exports
+/build/
+/builds/
+/exports/
+
+# OS metadata
+.DS_Store
+Thumbs.db
