@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://h00uron7wg7w"]
+
+[ext_resource type="Script" uid="uid://e44aoatbp2hd" path="res://level/challenge/trial.gd" id="1_trial"]
+[ext_resource type="AudioStream" uid="uid://dm7wsawmylc7b" path="res://enemy/hit.wav" id="2_hit"]
+
+[sub_resource type="RectangleShape2D" id="Spikes"]
+size = Vector2(49, 18)
+
+[sub_resource type="RectangleShape2D" id="Pad"]
+size = Vector2(42, 12)
+
+[node name="Trial" type="Node2D" unique_id=366174001]
+z_index = 5
+script = ExtResource("1_trial")
+launch_speed = 1180
+knockback = 320
+spike_damage = 2
+
+[node name="Crossing" type="Area2D" parent="." unique_id=500725665]
+position = Vector2(335, 649)
+collision_layer = 0
+
+[node name="Hitbox" type="CollisionShape2D" parent="Crossing" unique_id=979958879]
+position = Vector2(0, -10)
+shape = SubResource("Spikes")
+
+[node name="Summit" type="Area2D" parent="." unique_id=1389364607]
+position = Vector2(303, 74)
+collision_layer = 0
+
+[node name="Hitbox" type="CollisionShape2D" parent="Summit" unique_id=1935956395]
+position = Vector2(0, -10)
+shape = SubResource("Spikes")
+
+[node name="Spring" type="Area2D" parent="." unique_id=1781501466]
+position = Vector2(792, 649)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape2D" parent="Spring" unique_id=414153957]
+position = Vector2(0, -8)
+shape = SubResource("Pad")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=1632536143]
+stream = ExtResource("2_hit")
+volume_db = -12.0
