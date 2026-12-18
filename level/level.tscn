@@ -1,5 +1,6 @@
-[gd_scene load_steps=24 format=3 uid="uid://ctgumjaytuoch"]
+[gd_scene load_steps=25 format=3 uid="uid://ctgumjaytuoch"]
 
+[ext_resource type="PackedScene" path="res://level/challenge/trial.tscn" id="25_trial"]
 [ext_resource type="TileSet" uid="uid://08mkofgbxx70" path="res://level/tileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://6mtip3ruyn" path="res://enemy/enemy.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cky6e5nl0nyod" path="res://level/platforms/platform.tscn" id="3"]
@@ -1210,7 +1211,7 @@ texture = ExtResource("11")
 [node name="Coins" type="Node" parent="."]
 
 [node name="CoinsHorizontal1" type="Node2D" parent="Coins"]
-position = Vector2(700, 610)
+position = Vector2(670, 568)
 
 [node name="Coin" parent="Coins/CoinsHorizontal1" instance=ExtResource("4")]
 
@@ -1243,7 +1244,7 @@ position = Vector2(30, 0)
 position = Vector2(60, 0)
 
 [node name="CoinsArc1" type="Node2D" parent="Coins"]
-position = Vector2(307, 594)
+position = Vector2(297, 524)
 
 [node name="Coin" parent="Coins/CoinsArc1" instance=ExtResource("4")]
 
@@ -1285,6 +1286,18 @@ position = Vector2(30, -10)
 
 [node name="Coin3" parent="Coins/CoinsArc3" instance=ExtResource("4")]
 position = Vector2(60, 0)
+
+[node name="SpringTrail" type="Node2D" parent="Coins"]
+position = Vector2(792, 492)
+
+[node name="Coin1" parent="Coins/SpringTrail" instance=ExtResource("4")]
+position = Vector2(0, 0)
+
+[node name="Coin2" parent="Coins/SpringTrail" instance=ExtResource("4")]
+position = Vector2(0, -36)
+
+[node name="Coin3" parent="Coins/SpringTrail" instance=ExtResource("4")]
+position = Vector2(0, -72)
 
 [node name="Platforms" type="Node" parent="."]
 
@@ -1328,6 +1341,12 @@ texture = ExtResource("6")
 position = Vector2(-3.20203, -8.41145)
 polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.233, 83.4959, 3.25599, -51.1185, 8.44958, -176.787, 34.856)
 
+[node name="Shortcut" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(327, 580)
+scale = Vector2(0.48, 0.48)
+
+[node name="Trial" parent="." instance=ExtResource("25_trial")]
+
 [node name="Enemies" type="Node" parent="."]
 
 [node name="Enemy2" parent="Enemies" instance=ExtResource("2")]
@@ -1336,7 +1355,7 @@ position = Vector2(544, 355)
 
 [node name="Enemy3" parent="Enemies" instance=ExtResource("2")]
 z_index = 2
-position = Vector2(492, 610)
+position = Vector2(540, 610)
 
 [node name="Enemy4" parent="Enemies" instance=ExtResource("2")]
 z_index = 2
