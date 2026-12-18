@@ -1,0 +1,64 @@
+name: godot-ci
+
+# Запускаем сборку после каждого обновления main, включая слияние PR.
+on:
+  push:
+    branches: [main]
+
+# Встроенному токену достаточно доступа на чтение.
+permissions:
+  contents: read
+
+# В ссылках на файлы релиза Godot 4.8.0 используется номер 4.8.
+env:
+  GODOT_VERSION: "4.8"
+
+# Одна задача выполняет экспорт, проверку и публикацию на Ubuntu.
+jobs:
+  export-game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Получаем исходники нужного коммита без сохранения учётных данных.
+      - name: Checkout source code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      # Собираем игру по пресету из export_presets.cfg и упаковываем в ZIP.
+      - name: Export Windows Desktop
+        id: export
+        uses: firebelley/godot-export@930577654862a320eef793f399ee911b4479efb9 # v7.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+          relative_project_path: ./
+          presets_to_export: Windows Desktop
+          cache: true
+          archive_output: true
+
+      # Останавливаем публикацию, если архив повреждён или нет EXE либо PCK.
+      - name: Verify the Windows archive
+        env:
+          ARCHIVES: ${{ steps.export.outputs.archive_directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$ARCHIVES"
+          shopt -s nullglob
+          files=("$ARCHIVES"/*.zip)
+          test "${#files[@]}" -eq 1
+          unzip -t "${files[0]}"
+          unzip -Z1 "${files[0]}" | grep -Ei '(^|/)OPD6\.exe$'
+          unzip -Z1 "${files[0]}" | grep -Ei '(^|/)OPD6\.pck$'
+
+      # Только этот шаг получает GH_TOKEN. У каждой попытки свой тег и точный SHA.
+      - name: Publish Windows release
+        uses: ncipollo/release-action@bcfe5470707e8832e12347755757cec0eb3c22af # v1.18.0
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+          tag: build-${{ github.run_number }}-${{ github.run_attempt }}
+          commit: ${{ github.sha }}
+          generateReleaseNotes: true
+          artifactErrorsFailBuild: true
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*.zip
