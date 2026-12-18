@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/lanterns/dusk.gd" id="1"]
+[ext_resource type="AudioStream" path="res://player/coin_pickup.wav" id="2"]
+[ext_resource type="FontFile" path="res://gui/kenney_mini_square.ttf" id="3"]
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.18, 0.56, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.72, 1, 1, 1, 0.22, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Falloff")
+width = 320
+height = 320
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="Contact"]
+size = Vector2(36, 80)
+
+[sub_resource type="StyleBoxFlat" id="Plaque"]
+bg_color = Color(0.067, 0.06, 0.18, 0.92)
+border_width_bottom = 2
+border_color = Color(0.93, 0.57, 0.26, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 6.0
+content_margin_bottom = 8.0
+
+[sub_resource type="Gradient" id="Evening"]
+offsets = PackedFloat32Array(0, 0.53, 1)
+colors = PackedColorArray(0.055, 0.025, 0.24, 0.73, 0.29, 0.08, 0.39, 0.53, 0.98, 0.39, 0.23, 0.38)
+
+[sub_resource type="GradientTexture2D" id="Sky"]
+gradient = SubResource("Evening")
+width = 4
+height = 480
+fill_to = Vector2(0, 1)
+
+[node name="Dusk" type="Node2D"]
+z_index = 2
+script = ExtResource("1")
+
+[node name="Twilight" type="CanvasModulate" parent="."]
+color = Color(0.69, 0.64, 0.87, 1)
+
+[node name="SkyTint" type="CanvasLayer" parent="."]
+layer = -90
+
+[node name="Veil" type="TextureRect" parent="SkyTint"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Sky")
+expand_mode = 1
+
+[node name="Lamps" type="Node2D" parent="."]
+
+[node name="Meadow" type="Area2D" parent="Lamps"]
+position = Vector2(165, 649)
+collision_layer = 0
+
+[node name="Contact" type="CollisionShape2D" parent="Lamps/Meadow"]
+position = Vector2(0, -40)
+shape = SubResource("Contact")
+
+[node name="Light" type="PointLight2D" parent="Lamps/Meadow"]
+position = Vector2(0, -59)
+color = Color(0.4, 0.88, 1, 1)
+energy = 0.65
+texture = SubResource("Halo")
+texture_scale = 0.68
+
+[node name="Cliff" type="Area2D" parent="Lamps"]
+position = Vector2(550, 393)
+collision_layer = 0
+
+[node name="Contact" type="CollisionShape2D" parent="Lamps/Cliff"]
+position = Vector2(0, -40)
+shape = SubResource("Contact")
+
+[node name="Light" type="PointLight2D" parent="Lamps/Cliff"]
+position = Vector2(0, -59)
+color = Color(0.4, 0.88, 1, 1)
+energy = 0.65
+texture = SubResource("Halo")
+texture_scale = 0.68
+
+[node name="Canopy" type="Area2D" parent="Lamps"]
+position = Vector2(-35, 138)
+collision_layer = 0
+
+[node name="Contact" type="CollisionShape2D" parent="Lamps/Canopy"]
+position = Vector2(0, -40)
+shape = SubResource("Contact")
+
+[node name="Light" type="PointLight2D" parent="Lamps/Canopy"]
+position = Vector2(0, -59)
+color = Color(0.4, 0.88, 1, 1)
+energy = 0.65
+texture = SubResource("Halo")
+texture_scale = 0.68
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2")
+volume_db = -9.0
+
+[node name="Guide" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Count" type="Label" parent="Guide"]
+visible = false
+offset_left = 13.0
+offset_top = 13.0
+theme_override_colors/font_color = Color(1, 0.91, 0.68, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Plaque")
+text = "LIGHT THE LANTERNS   0 / 3"
